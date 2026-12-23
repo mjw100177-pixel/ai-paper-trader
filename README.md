@@ -1,5 +1,7 @@
 # AI Paper Trader
 
+![tests](https://github.com/mjw100177-pixel/ai-paper-trader/actions/workflows/tests.yml/badge.svg)
+
 AI Paper Trader is a small, dependency-free Python project for learning how
 automated trading strategies behave — without risking any money. It combines
 a transparent moving-average/RSI strategy, conservative risk rules, a
@@ -73,6 +75,11 @@ Sharpe ratio (ann.):  1.24
 Drawdown guard halt:  no
 ```
 
+![Demo equity curve](docs/equity-curve.svg)
+
+Regenerate the chart with `python scripts/make_equity_chart.py` (standard
+library only, like the rest of the project).
+
 These numbers describe behaviour on made-up data with a strong upward
 drift, where a cautious, mostly-out-of-the-market strategy naturally lags
 buy-and-hold. They are a demo of the mechanics, **not** a performance claim
@@ -91,6 +98,8 @@ ai_paper_trader/
 data/
     sample_prices.csv
 tests/            # unittest suite (22 tests)
+scripts/          # equity-curve SVG chart generator
+docs/             # generated demo chart
 ```
 
 Data flows one way: bars feed the strategy, the strategy emits a signal,
