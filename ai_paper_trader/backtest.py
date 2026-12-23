@@ -28,6 +28,7 @@ class BacktestResult:
     sharpe_ratio: float
     halted_by_drawdown_guard: bool
     trades: list[Trade] = field(default_factory=list)
+    equity_curve: list[float] = field(default_factory=list)  # equity at each bar's close
 
     def summary(self) -> str:
         lines = [
@@ -140,4 +141,5 @@ def run_backtest(
         sharpe_ratio=sharpe,
         halted_by_drawdown_guard=halted,
         trades=account.trades,
+        equity_curve=equity_curve,
     )
